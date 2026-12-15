@@ -9,7 +9,7 @@ body {
                     radial-gradient(#ffffff 15%, transparent 16%);
   background-size: 40px 40px;
   background-position: 0 0, 20px 20px;
-  font-family: 'Rubik', sans-serif; /* Мягкий шрифт */
+  font-family: 'Rubik', sans-serif;
   animation: bgMove 20s linear infinite;
   overflow: hidden;
 }
@@ -43,6 +43,7 @@ body {
   100% { transform: translateY(110vh) rotate(360deg); }
 }
 
+/* ЗАСТАВКА С БЕЛЫМ ГОРОШКОМ (новый фон) */
 .splash-screen {
   position: fixed;
   top: 0;
@@ -50,8 +51,11 @@ body {
   width: 100%;
   height: 100%;
   background-color: #ffd1dc;
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><path d="M30 25 C30 18 22 18 22 25 C22 32 30 36 30 36 C30 36 38 32 38 25 C38 18 30 18 30 25 Z" fill="white" opacity="0.8"/></svg>');
-  background-size: 60px 60px;
+  background-image: radial-gradient(#ffffff 15%, transparent 16%),
+                    radial-gradient(#ffffff 15%, transparent 16%);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+  animation: splashBgMove 20s linear infinite;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -59,12 +63,16 @@ body {
   z-index: 9999;
   transition: opacity 0.8s ease-out;
 }
+@keyframes splashBgMove {
+  0% { background-position: 0 0, 20px 20px; }
+  100% { background-position: 0 -400px, 20px -380px; }
+}
 .splash-screen.hidden {
   opacity: 0;
   pointer-events: none;
 }
 .splash-screen h1 {
-  color: #ffffff; /* Белый текст */
+  color: #ffffff;
   font-size: 24px;
   text-align: center;
   padding: 20px;
@@ -72,7 +80,6 @@ body {
   border-radius: 20px;
   opacity: 0;
   animation: fadeInOut 2.5s ease-in-out forwards;
-  /* Нежно-розовый контур */
   -webkit-text-stroke: 1.5px #ffb6c1;
   text-shadow: 0 0 2px #ffb6c1;
   font-weight: 700;
@@ -202,8 +209,8 @@ body {
 }
 
 .cat-ears { transform-origin: 110px 50px; }
-.bow-tie { transform-origin: 135px 55px; } 
-.collar { transform-origin: 100px 145px; } 
+.bow-tie { transform-origin: 135px 55px; }
+.collar { transform-origin: 100px 145px; }
 
 .hearts {
   position: absolute;
@@ -267,7 +274,6 @@ body {
   gap: 8px;
   box-shadow: 0 4px 0 #ffb6c1;
   transform: translateY(0);
-  /* Мягкий шрифт и белый текст с розовым контуром */
   font-family: 'Rubik', sans-serif;
   color: #ffffff;
   -webkit-text-stroke: 1px #ffb6c1;
@@ -318,7 +324,7 @@ input[type=range] {
   vertical-align: middle;
 }
 
-/* --- ПОДПИСЬ ВЕРСИИ (верхний правый угол) --- */
+/* ПОДПИСЬ ВЕРСИИ */
 .version-badge {
   position: fixed;
   top: 10px;

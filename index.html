@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Милый персонаж</title>
+  <!-- Подключаем мягкий округлый шрифт Rubik -->
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- АТМОСФЕРА: ЛЕПЕСТКИ САКУРЫ -->
+<div class="sakura-container" id="sakuraContainer"></div>
+
+<!-- ПОДПИСЬ ВЕРСИИ -->
+<div class="version-badge">VERSION Alpha 1.1.0</div>
+
+<!-- ЗАСТАВКА -->
+<div class="splash-screen" id="splashScreen">
+  <h1>Привет! Сейчас всё будет... ✨</h1>
+</div>
+
+<div class="scene">
+  <div class="bg-hearts" id="bgHearts"></div>
+
+  <div class="character-container">
+    <div class="glow"></div>
+    <div class="speech-bubble" id="speechBubble">Привет!</div>
+
+    <svg class="character" viewBox="0 0 200 200">
+      <!-- УШКИ -->
+      <g id="catEars" class="cat-ears">
+        <path d="M 50 90 L 35 30 L 75 60 L 85 50 L 90 70 L 100 65 L 95 85 Z" fill="url(#hairGradient)" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M 55 75 L 45 45 L 70 65 L 80 60 L 82 75 Z" fill="#ffb6c1" stroke="#111" stroke-width="1"/>
+        <path d="M 150 90 L 165 30 L 125 60 L 115 50 L 110 70 L 100 65 L 105 85 Z" fill="url(#hairGradient)" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M 145 75 L 155 45 L 130 65 L 120 60 L 118 75 Z" fill="#ffb6c1" stroke="#111" stroke-width="1"/>
+      </g>
+
+      <!-- Шея и плечи -->
+      <path d="M 75 150 Q 100 165 125 150 Q 120 160 100 160 Q 80 160 75 150 Z" fill="#d2a679" opacity="0.5"/>
+      <path d="M 70 170 L 70 150 Q 100 160 130 150 L 130 170 Z" fill="#ffe0bd" stroke="#2b2b2b" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M 40 200 Q 40 160 70 150 L 130 150 Q 160 160 160 200 Z" fill="#111" stroke="#2b2b2b" stroke-width="3"/>
+      
+      <!-- ЛИЦО -->
+      <ellipse cx="100" cy="100" rx="45" ry="55" fill="#ffe0bd" stroke="#2b2b2b" stroke-width="3" />
+      
+      <ellipse id="skinBlush" cx="100" cy="100" rx="45" ry="55" fill="#ff4d6d" opacity="0" style="mix-blend-mode: multiply;" />
+      <path id="skinBlushNeck" d="M 70 170 L 70 150 Q 100 160 130 150 L 130 170 Z" fill="#ff4d6d" opacity="0" style="mix-blend-mode: multiply;" />
+
+      <ellipse cx="80" cy="115" rx="12" ry="4" fill="#d2a679" opacity="0.4" />
+      <ellipse cx="120" cy="115" rx="12" ry="4" fill="#d2a679" opacity="0.4" />
+      
+      <circle cx="65" cy="110" r="1.5" fill="#e8a596" opacity="0.6" />
+      <circle cx="70" cy="120" r="1" fill="#e8a596" opacity="0.6" />
+      <circle cx="130" cy="112" r="1.5" fill="#e8a596" opacity="0.6" />
+      <circle cx="135" cy="125" r="1.2" fill="#e8a596" opacity="0.6" />
+      <circle cx="115" cy="140" r="1" fill="#e8a596" opacity="0.6" />
+
+      <defs>
+        <linearGradient id="hairGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1c1c1c" />
+          <stop offset="50%" stop-color="#2e1313" />
+          <stop offset="100%" stop-color="#1c1c1c" />
+        </linearGradient>
+      </defs>
+
+      <!-- ВОЛОСЫ -->
+      <path d="M 45 100 Q 30 40 100 35 Q 170 40 155 100 Q 165 150 145 175 Q 135 140 130 100 L 120 80 L 110 95 L 100 70 L 90 95 L 80 80 L 70 100 Q 65 140 55 175 Q 35 150 45 100 Z" fill="url(#hairGradient)" stroke="#111" stroke-width="2" stroke-linejoin="round" />
+      <path d="M 50 100 Q 45 70 60 50 L 70 70 L 80 55 L 90 80 L 100 65 L 110 80 L 120 55 L 130 70 L 140 50 Q 155 70 150 100" fill="none" stroke="#2e1313" stroke-width="2" stroke-linecap="round" />
+      <path d="M 55 90 Q 60 60 80 45 M 75 85 Q 85 60 105 50 M 95 85 Q 105 65 125 55 M 115 85 Q 130 70 145 60 M 60 120 Q 65 150 55 170" fill="none" stroke="#3b1818" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+
+      <!-- ГЛАЗА -->
+      <g id="eyesOpen">
+        <ellipse cx="80" cy="105" rx="7" ry="9" fill="#fff" stroke="#2b2b2b" stroke-width="2" />
+        <circle class="pupil" cx="80" cy="105" r="4" fill="#3a3a3a" />
+        <circle class="pupil" cx="82" cy="103" r="1.5" fill="#fff" /> 
+        <path d="M 72 105 Q 80 100 88 105" stroke="#2b2b2b" stroke-width="2" fill="none" /> 
+        
+        <ellipse cx="120" cy="105" rx="7" ry="9" fill="#fff" stroke="#2b2b2b" stroke-width="2" />
+        <circle class="pupil" cx="120" cy="105" r="4" fill="#3a3a3a" />
+        <circle class="pupil" cx="122" cy="103" r="1.5" fill="#fff" /> 
+        <path d="M 112 105 Q 120 100 128 105" stroke="#2b2b2b" stroke-width="2" fill="none" /> 
+      </g>
+
+      <g id="eyesClosed" style="display: none;">
+        <path d="M 72 105 Q 80 95 88 105" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round" />
+        <path d="M 112 105 Q 120 95 128 105" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round" />
+      </g>
+
+      <g id="eyesSpiral" style="display: none;">
+        <path d="M 80 105 m -4 0 a 4 4 0 1 1 8 0 a 3 3 0 1 1 -6 0 a 2 2 0 1 1 4 0" stroke="#2b2b2b" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M 120 105 m -4 0 a 4 4 0 1 1 8 0 a 3 3 0 1 1 -6 0 a 2 2 0 1 1 4 0" stroke="#2b2b2b" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M 72 98 Q 80 94 88 98" stroke="#2b2b2b" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M 112 98 Q 120 94 128 98" stroke="#2b2b2b" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </g>
+
+      <g id="eyesHeart" style="display: none;">
+        <path d="M 80 105 C 80 100 75 100 75 105 C 75 110 80 113 80 113 C 80 113 85 110 85 105 C 85 100 80 100 80 105 Z" fill="#ff4d6d" stroke="#2b2b2b" stroke-width="1"/>
+        <path d="M 120 105 C 120 100 115 100 115 105 C 115 110 120 113 120 113 C 120 113 125 110 125 105 C 125 100 120 100 120 105 Z" fill="#ff4d6d" stroke="#2b2b2b" stroke-width="1"/>
+      </g>
+
+      <ellipse class="blush" cx="65" cy="125" rx="12" ry="6" fill="#ff8fab" opacity="0" />
+      <ellipse class="blush" cx="135" cy="125" rx="12" ry="6" fill="#ff8fab" opacity="0" />
+
+      <g id="animeLines" class="anime-embarrassed">
+        <line x1="55" y1="115" x2="75" y2="135" stroke="#ff4d6d" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+        <line x1="60" y1="113" x2="80" y2="133" stroke="#ff4d6d" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+        <line x1="65" y1="111" x2="85" y2="131" stroke="#ff4d6d" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+        
+        <line x1="145" y1="115" x2="125" y2="135" stroke="#ff4d6d" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+        <line x1="140" y1="113" x2="120" y2="133" stroke="#ff4d6d" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+        <line x1="135" y1="111" x2="115" y2="131" stroke="#ff4d6d" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+      </g>
+
+      <g id="sweatDrop" class="anime-embarrassed" style="transform-origin: 135px 65px; animation: dropFloat 2s infinite;">
+        <path d="M 135 60 Q 140 70 135 75 Q 130 70 135 60 Z" fill="#aee2ff" stroke="#2b2b2b" stroke-width="1.5"/>
+      </g>
+
+      <path d="M 98 122 L 102 122" stroke="#d2a679" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+
+      <circle cx="82" cy="137" r="1.5" fill="#111" />
+      <circle cx="118" cy="137" r="1.5" fill="#111" />
+
+      <path id="mouthPath" class="mouth" d="M 88 132 Q 100 137 112 132" stroke="#2b2b2b" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+      <g class="cat-whiskers" style="display: none;">
+        <path d="M 55 120 L 40 115 M 55 125 L 38 125 M 55 130 L 40 135" stroke="#2b2b2b" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M 145 120 L 160 115 M 145 125 L 162 125 M 145 130 L 160 135" stroke="#2b2b2b" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+
+      <!-- ОЧКИ -->
+      <g class="glasses">
+        <rect x="62" y="94" width="30" height="24" rx="6" fill="none" stroke="#111" stroke-width="4" />
+        <rect x="108" y="94" width="30" height="24" rx="6" fill="none" stroke="#111" stroke-width="4" />
+        <path d="M 92 104 Q 100 100 108 104" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" />
+        <path d="M 62 104 L 50 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" />
+        <path d="M 138 104 L 150 100" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" />
+        <line x1="68" y1="115" x2="75" y2="98" stroke="#fff" stroke-width="2" opacity="0.3" stroke-linecap="round"/>
+        <line x1="114" y1="115" x2="121" y2="98" stroke="#fff" stroke-width="2" opacity="0.3" stroke-linecap="round"/>
+      </g>
+
+      <!-- ОШЕЙНИК -->
+      <g id="collar" class="collar">
+        <path d="M 72 148 Q 100 158 128 148" fill="none" stroke="#ff4d6d" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="100" cy="155" r="5" fill="#ffd700" stroke="#111" stroke-width="1.5"/>
+        <path d="M 98 155 L 102 155" stroke="#111" stroke-width="1.5"/>
+      </g>
+
+      <!-- БАНТИК -->
+      <g id="bowTie" class="bow-tie">
+        <path d="M 135 55 Q 120 40 115 55 Q 120 70 135 55 Z" fill="#ffb6c1" stroke="#2b2b2b" stroke-width="2"/>
+        <path d="M 120 65 Q 115 80 125 85 Q 130 75 135 55 Z" fill="#ffb6c1" stroke="#2b2b2b" stroke-width="2"/>
+        <path d="M 135 55 Q 150 40 155 55 Q 150 70 135 55 Z" fill="#ffb6c1" stroke="#2b2b2b" stroke-width="2"/>
+        <path d="M 150 65 Q 155 80 145 85 Q 140 75 135 55 Z" fill="#ffb6c1" stroke="#2b2b2b" stroke-width="2"/>
+        <circle cx="135" cy="55" r="5" fill="#ff8fab" stroke="#2b2b2b" stroke-width="1.5"/>
+        <path d="M 125 50 Q 128 47 130 50" stroke="#fff" stroke-width="1.5" fill="none" opacity="0.5" stroke-linecap="round"/>
+        <path d="M 140 50 Q 143 47 145 50" stroke="#fff" stroke-width="1.5" fill="none" opacity="0.5" stroke-linecap="round"/>
+      </g>
+
+      <!-- ПЕЧЕНЬКА -->
+      <g id="food" style="display: none;">
+        <circle cx="145" cy="155" r="14" fill="#e8b87a" stroke="#2b2b2b" stroke-width="2"/>
+        <circle cx="145" cy="155" r="11" fill="none" stroke="#d19b5a" stroke-width="1.5" stroke-dasharray="2 2"/>
+        <circle cx="140" cy="150" r="1.5" fill="#a87135"/>
+        <circle cx="150" cy="150" r="1.5" fill="#a87135"/>
+        <circle cx="145" cy="160" r="1.5" fill="#a87135"/>
+        <circle cx="138" cy="158" r="1.5" fill="#a87135"/>
+        <circle cx="152" cy="158" r="1.5" fill="#a87135"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <div class="controls">
+    <button onclick="kissCheek()">
+      <svg class="btn-icon" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#fff" stroke="#ffb6c1" stroke-width="1.5"/></svg>
+      Поцелуй в щёку
+    </button>
+    <button onclick="kissLips()">
+      <svg class="btn-icon" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#fff" stroke="#ffb6c1" stroke-width="1.5"/></svg>
+      Поцелуй в губы
+    </button>
+    <button onclick="hug()">
+      <svg class="btn-icon" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#fff" stroke="#ffb6c1" stroke-width="1.5"/></svg>
+      Обнять
+    </button>
+    <button onclick="feed()">
+      <svg class="btn-icon" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#fff" stroke="#ffb6c1" stroke-width="1.5"/></svg>
+      Покормить
+    </button>
+    <button onclick="toggleEars()" id="earsBtn">
+      <svg class="btn-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#fff" stroke="#ffb6c1" stroke-width="1.5"/></svg>
+      Надеть ушки
+    </button>
+    <button onclick="toggleBow()" id="bowBtn">
+      <svg class="btn-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#fff" stroke="#ffb6c1" stroke-width="1.5"/></svg>
+      Надеть бантик
+    </button>
+    <button onclick="toggleCollar()" id="collarBtn">
+      <svg class="btn-icon" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="#fff" stroke="#ffb6c1" stroke-width="1.5"/></svg>
+      Надеть ошейник
+    </button>
+    
+    <label>
+      Уровень смущения:
+      <input type="range" id="blushSlider" min="0" max="100" value="0">
+    </label>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -341,7 +341,7 @@ input[type=range] {
   user-select: none;
 }
 
-/* --- ГИФКА И АНИМАЦИЯ ПЛАГЛАЖИВАНИЯ --- */
+/* --- ГИФКА ПЛАГЛАЖИВАНИЯ (сплошная, без шатания) --- */
 .pet-gif {
   position: absolute;
   top: -20px;
@@ -354,25 +354,9 @@ input[type=range] {
   z-index: 6;
   opacity: 0;
   transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-  mix-blend-mode: multiply;
 }
 
 .pet-gif.show {
   opacity: 1;
   transform: translateX(-50%) scale(1);
-  animation: patWiggle 0.45s ease-in-out infinite alternate;
-}
-
-@keyframes patWiggle {
-  0% { transform: translateX(-50%) scale(1) translateY(0) rotate(-2deg); }
-  100% { transform: translateX(-50%) scale(1) translateY(4px) rotate(2deg); }
-}
-
-.character.pat {
-  animation: patBounce 0.45s ease-in-out infinite alternate;
-}
-
-@keyframes patBounce {
-  0% { transform: translateY(0) scale(1, 1); }
-  100% { transform: translateY(4px) scale(1.02, 0.98); }
 }

@@ -1,3 +1,42 @@
+// --- FIREBASE ---
+const firebaseConfig = {
+  apiKey: "AIzaSyClEsh10hPQuVOlrRLtufxfTmOtOVzV16w",
+  authDomain: "wladik-a7309.firebaseapp.com",
+  databaseURL: "https://wladik-a7309-default-rtdb.firebaseio.com",
+  projectId: "wladik-a7309",
+  storageBucket: "wladik-a7309.firebasestorage.app",
+  messagingSenderId: "469703479191",
+  appId: "1:469703479191:web:8a0bfc40747996b4113ed2",
+  measurementId: "G-CJSS6LDQ24"
+};
+
+let db = null;
+try {
+  if (typeof firebase !== 'undefined') {
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.database();
+    db.ref('stats/visits').transaction(v => (v || 0) + 1);
+  } else {
+    console.warn('Firebase SDK не загружен');
+  }
+} catch (e) {
+  console.warn('Ошибка инициализации Firebase:', e);
+}
+
+function trackAction(actionName) {
+  if (!db || typeof firebase === 'undefined') return;
+  try {
+    db.ref('stats/actions/' + actionName).transaction(v => (v || 0) + 1);
+    db.ref('stats/total').transaction(v => (v || 0) + 1);
+    db.ref('stats/lastAction').set({
+      action: actionName,
+      timestamp: firebase.database.ServerValue.TIMESTAMP
+    });
+  } catch (e) {
+    console.warn('Ошибка записи статистики:', e);
+  }
+}
+
 // --- АТМОСФЕРА: ЛЕПЕСТКИ САКУРЫ ---
 const sakuraContainer = document.getElementById('sakuraContainer');
 for (let i = 0; i < 15; i++) {
@@ -54,7 +93,6 @@ let isHugging = false;
 let isPetting = false;
 let patTimer = null;
 
-// --- для авто-угасания смущения ---
 let isAnimatingBlush = false;
 let lastUserInputTime = 0;
 
@@ -181,7 +219,6 @@ function animateBlush(targetVal) {
   }, 20);
 }
 
-// --- авто-угасание смущения ---
 const BLUSH_DECAY_STEP_MS = 150;
 const BLUSH_DECAY_AMOUNT = 1;
 const BLUSH_INPUT_COOLDOWN_MS = 500;
@@ -259,6 +296,7 @@ function triggerShyAnimation() {
 }
 
 function kissCheek() {
+  trackAction('kissCheek');
   reactToKiss(15, 'cheek', cheekPhrases);
   triggerShyAnimation();
   spawnHeart();
@@ -266,6 +304,7 @@ function kissCheek() {
 }
 
 function kissLips() {
+  trackAction('kissLips');
   reactToKiss(25, 'lips', lipsPhrases);
   triggerShyAnimation();
   for (let i = 0; i < 5; i++) {
@@ -275,6 +314,7 @@ function kissLips() {
 
 function hug() {
   if (isHugging) return;
+  trackAction('hug');
   isHugging = true;
   showSpeech(getRandomPhrase(hugPhrases));
   triggerShyAnimation();
@@ -292,7 +332,7 @@ function hug() {
 
 function feed() {
   if (food && food.style.display === 'block') return;
-
+  trackAction('feed');
   if (food) food.style.display = 'block';
   showSpeech(getRandomPhrase(feedPhrases));
   triggerShyAnimation();
@@ -307,6 +347,7 @@ function feed() {
 
 function pat() {
   if (isPetting) return;
+  trackAction('pat');
   isPetting = true;
 
   if (petGif) petGif.classList.add('show');
@@ -328,6 +369,7 @@ function pat() {
 }
 
 function toggleEars() {
+  trackAction('toggleEars');
   const isActive = catEars.classList.toggle('active');
   if (isActive) {
     if (catWhiskers) catWhiskers.style.display = 'block';
@@ -341,6 +383,7 @@ function toggleEars() {
 }
 
 function toggleBow() {
+  trackAction('toggleBow');
   const bow = document.getElementById('bowTie');
   if (!bow) return;
   const isActive = bow.classList.toggle('active');
@@ -354,6 +397,7 @@ function toggleBow() {
 }
 
 function toggleCollar() {
+  trackAction('toggleCollar');
   const collar = document.getElementById('collar');
   if (!collar) return;
   const isActive = collar.classList.toggle('active');
@@ -366,5 +410,260 @@ function toggleCollar() {
   }
 }
 
+// ================= СТАТИСТИКА И КОММЕНТАРИИ =================
+
+const statsOverlay = document.getElementById('statsOverlay');
+const statBubbles = document.querySelectorAll('.stat-bubble');
+const commentsDrawer = document.getElementById('commentsDrawer');
+const commentsList = document.getElementById('commentsList');
+const commentInput = document.getElementById('commentInput');
+const likeBtn = document.getElementById('likeBtn');
+
+let statsOpen = false;
+let bubbleTimeouts = [];
+
+// --- Уникальный ID устройства и ник ---
+function getDeviceId() {
+  let id = localStorage.getItem('cute_char_device_id');
+  if (!id) {
+    id = 'dev_' + Math.random().toString(36).slice(2) + '_' + Date.now().toString(36);
+    localStorage.setItem('cute_char_device_id', id);
+  }
+  return id;
+}
+const deviceId = getDeviceId();
+
+function getNick() {
+  return localStorage.getItem('cute_char_nick') || '';
+}
+
+function setNick(nick) {
+  localStorage.setItem('cute_char_nick', nick);
+  updateNickDisplay();
+}
+
+function updateNickDisplay() {
+  const el = document.getElementById('currentNickDisplay');
+  if (el) el.textContent = getNick() || 'не задан';
+}
+
+function askNick() {
+  const current = getNick();
+  const nick = prompt('Введите ваш ник для комментариев (обязательно):', current || '');
+  if (nick === null) return false; // отмена
+  const trimmed = nick.trim().slice(0, 24);
+  if (!trimmed) {
+    alert('Ник не может быть пустым!');
+    return askNick();
+  }
+  setNick(trimmed);
+  return true;
+}
+
+function changeNick() {
+  askNick();
+}
+
+// --- Открытие/закрытие ---
+function openStats() {
+  statsOpen = true;
+  statsOverlay.classList.add('open');
+  toggleComments(false);
+
+  loadStatsData();
+  updateLikeState();
+
+  bubbleTimeouts.forEach(t => clearTimeout(t));
+  bubbleTimeouts = [];
+  statBubbles.forEach(b => b.classList.remove('show'));
+
+  const isMobile = window.innerWidth <= 768;
+  const ordered = isMobile ? Array.from(statBubbles).reverse() : Array.from(statBubbles);
+
+  ordered.forEach((bubble, index) => {
+    const t = setTimeout(() => {
+      bubble.classList.add('show');
+    }, 60 + index * 55);
+    bubbleTimeouts.push(t);
+  });
+
+  if (db) {
+    db.ref('stats').on('value', snap => {
+      if (statsOpen) renderStats(snap.val() || {});
+    });
+    db.ref('stats/likes_list/' + deviceId).on('value', snap => {
+      updateLikeState(!!snap.val());
+    });
+  }
+}
+
+function closeStats() {
+  statsOpen = false;
+  statsOverlay.classList.remove('open');
+  toggleComments(false);
+  if (db) {
+    db.ref('stats').off('value');
+    db.ref('stats/likes_list/' + deviceId).off('value');
+  }
+}
+
+function loadStatsData() {
+  if (!db) return;
+  db.ref('stats').once('value').then(snap => {
+    renderStats(snap.val() || {});
+  });
+}
+
+function renderStats(data) {
+  const likes = data.likes || 0;
+  const visits = data.visits || 0;
+  const total = data.total || 0;
+  const actions = data.actions || {};
+
+  document.getElementById('statLikes').textContent = likes;
+  document.getElementById('likeBtnCount').textContent = likes;
+  document.getElementById('statVisits').textContent = visits;
+  document.getElementById('statTotal').textContent = total;
+
+  document.getElementById('statKissCheek').textContent = actions.kissCheek || 0;
+  document.getElementById('statKissLips').textContent = actions.kissLips || 0;
+  document.getElementById('statHug').textContent = actions.hug || 0;
+  document.getElementById('statFeed').textContent = actions.feed || 0;
+  document.getElementById('statPat').textContent = actions.pat || 0;
+  document.getElementById('statEars').textContent = actions.toggleEars || 0;
+  document.getElementById('statBow').textContent = actions.toggleBow || 0;
+  document.getElementById('statCollar').textContent = actions.toggleCollar || 0;
+}
+
+// --- ЛАЙКИ (1 чел = 1 лайк) ---
+let hasLiked = false;
+
+function updateLikeState(alreadyLiked) {
+  if (typeof alreadyLiked === 'boolean') hasLiked = alreadyLiked;
+  if (!likeBtn) return;
+  if (hasLiked) {
+    likeBtn.classList.add('disabled');
+    likeBtn.innerHTML = '<span class="like-icon">❤️</span> Уже поставлен';
+  } else {
+    likeBtn.classList.remove('disabled');
+    likeBtn.innerHTML = '<span class="like-icon">❤️</span> <span id="likeBtnCount">0</span>';
+    const countEl = document.getElementById('likeBtnCount');
+    if (countEl) countEl.textContent = document.getElementById('statLikes').textContent;
+  }
+}
+
+function likeApp() {
+  if (!db || hasLiked) return;
+
+  // Проверяем в базе: не ставил ли уже этот deviceId
+  const likeRef = db.ref('stats/likes_list/' + deviceId);
+  likeRef.once('value').then(snap => {
+    if (snap.val()) {
+      hasLiked = true;
+      updateLikeState(true);
+      return;
+    }
+    likeRef.set(true);
+    db.ref('stats/likes').transaction(v => (v || 0) + 1);
+    hasLiked = true;
+    likeBtn.classList.add('liked');
+    setTimeout(() => likeBtn.classList.remove('liked'), 350);
+    updateLikeState(true);
+    spawnHeart();
+    setTimeout(spawnHeart, 150);
+  });
+}
+
+// --- КОММЕНТАРИИ ---
+let commentsListenerAttached = false;
+
+function toggleComments(forceState) {
+  const willOpen = typeof forceState === 'boolean' ? forceState : !commentsDrawer.classList.contains('open');
+  if (willOpen) {
+    const nick = getNick();
+    if (!nick) {
+      const ok = askNick();
+      if (!ok) return; // пользователь отменил ввод ника
+    }
+    updateNickDisplay();
+    commentsDrawer.classList.add('open');
+    if (!commentsListenerAttached) {
+      attachCommentsListener();
+    }
+  } else {
+    commentsDrawer.classList.remove('open');
+  }
+}
+
+function attachCommentsListener() {
+  if (!db) {
+    commentsList.innerHTML = '<div class="comments-empty">База не подключена</div>';
+    return;
+  }
+  commentsListenerAttached = true;
+  db.ref('stats/comments').limitToLast(100).on('value', snap => {
+    const val = snap.val() || {};
+    const arr = Object.values(val).sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+
+    commentsList.innerHTML = '';
+    if (arr.length === 0) {
+      commentsList.innerHTML = '<div class="comments-empty">Пока нет комментариев...</div>';
+      return;
+    }
+
+    arr.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'comment-item';
+
+      const nickSpan = document.createElement('span');
+      nickSpan.className = 'comment-nick';
+      nickSpan.textContent = (item.nick || 'Аноним') + ': ';
+      div.appendChild(nickSpan);
+
+      const textSpan = document.createElement('span');
+      textSpan.textContent = item.text || '';
+      div.appendChild(textSpan);
+
+      const timeSpan = document.createElement('span');
+      timeSpan.className = 'comment-time';
+      if (item.timestamp) {
+        const d = new Date(item.timestamp);
+        timeSpan.textContent = d.toLocaleString('ru-RU', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
+      }
+      div.appendChild(timeSpan);
+
+      commentsList.appendChild(div);
+    });
+
+    commentsList.scrollTop = commentsList.scrollHeight;
+  });
+}
+
+function sendComment() {
+  const text = commentInput.value.trim();
+  if (!text || !db) return;
+
+  let nick = getNick();
+  if (!nick) {
+    const ok = askNick();
+    if (!ok) return;
+    nick = getNick();
+  }
+
+  db.ref('stats/comments').push({
+    nick: nick,
+    text: text,
+    timestamp: firebase.database.ServerValue.TIMESTAMP
+  }).then(() => {
+    commentInput.value = '';
+  });
+}
+
+commentInput.addEventListener('keydown', e => {
+  if (e.key === 'Enter') sendComment();
+});
+
 updateFace();
 updateSkin();
+updateNickDisplay();
+updateLikeState(false);

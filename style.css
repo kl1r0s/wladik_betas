@@ -4,6 +4,8 @@ body {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
+  padding: 10px 0;
+  box-sizing: border-box;
   background-color: #ffd1dc;
   background-image: radial-gradient(#ffffff 15%, transparent 16%),
                     radial-gradient(#ffffff 15%, transparent 16%);
@@ -11,7 +13,8 @@ body {
   background-position: 0 0, 20px 20px;
   font-family: 'Rubik', sans-serif;
   animation: bgMove 20s linear infinite;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 @keyframes bgMove {
@@ -43,7 +46,6 @@ body {
   100% { transform: translateY(110vh) rotate(360deg); }
 }
 
-/* ЗАСТАВКА С БЕЛЫМ ГОРОШКОМ */
 .splash-screen {
   position: fixed;
   top: 0;
@@ -154,11 +156,9 @@ body {
   box-shadow: 0 4px 6px rgba(0,0,0,0.1);
   z-index: 10;
 }
-
 .speech-bubble.show {
   transform: translateX(-50%) scale(1);
 }
-
 .speech-bubble::after {
   content: '';
   position: absolute;
@@ -186,11 +186,9 @@ body {
   height: 100%;
   transition: transform 0.3s ease;
 }
-
 .character.shy {
   animation: wiggle 0.5s ease-in-out;
 }
-
 @keyframes wiggle {
   0%, 100% { transform: rotate(0deg); }
   25% { transform: rotate(-5deg); }
@@ -202,12 +200,10 @@ body {
   transform: scale(0);
   transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
-
 .cat-ears.active, .bow-tie.active, .collar.active {
   opacity: 1;
   transform: scale(1);
 }
-
 .cat-ears { transform-origin: 110px 50px; }
 .bow-tie { transform-origin: 135px 55px; }
 .collar { transform-origin: 100px 145px; }
@@ -221,14 +217,12 @@ body {
   pointer-events: none;
   z-index: 3;
 }
-
 .heart {
   position: absolute;
   width: 24px;
   height: 24px;
   animation: floatUp 1.5s ease-out forwards;
 }
-
 .bg-heart {
   position: absolute;
   width: 24px;
@@ -236,12 +230,10 @@ body {
   opacity: 0.6;
   animation: bgFloat 4s linear forwards;
 }
-
 @keyframes floatUp {
   0% { transform: translateY(0) scale(0.5); opacity: 1; }
   100% { transform: translateY(-120px) scale(1.5); opacity: 0; }
 }
-
 @keyframes bgFloat {
   0% { transform: translateY(0) scale(0.5); opacity: 0; }
   20% { opacity: 0.6; }
@@ -263,7 +255,6 @@ body {
   border: 2px solid #ffb6c1;
   border-radius: 15px;
   background-color: #ffffff;
-  color: #2b2b2b;
   font-weight: bold;
   font-size: 14px;
   cursor: pointer;
@@ -279,7 +270,6 @@ body {
   -webkit-text-stroke: 1px #ffb6c1;
   text-shadow: 0 0 2px #ffb6c1;
 }
-
 .controls button:active {
   background-color: #fff0f5;
   transform: translateY(3px);
@@ -296,7 +286,6 @@ label {
   font-weight: bold;
   font-family: 'Rubik', sans-serif;
 }
-
 input[type=range] {
   width: 90%;
   accent-color: #ff4d6d;
@@ -305,14 +294,12 @@ input[type=range] {
 .pupil {
   transition: transform 0.3s ease;
 }
-
 .anime-embarrassed {
   display: none;
 }
 .anime-embarrassed.active {
   display: block;
 }
-
 @keyframes dropFloat {
   0%, 100% { transform: translateY(0); opacity: 0.8; }
   50% { transform: translateY(3px); opacity: 1; }
@@ -324,7 +311,6 @@ input[type=range] {
   vertical-align: middle;
 }
 
-/* ПОДПИСЬ ВЕРСИИ */
 .version-badge {
   position: fixed;
   top: 10px;
@@ -341,7 +327,36 @@ input[type=range] {
   user-select: none;
 }
 
-/* --- ГИФКА ПЛАГЛАЖИВАНИЯ (сплошная, без шатания) --- */
+/* КНОПКА СТАТИСТИКИ НА ПК */
+.pc-stats-trigger {
+  position: fixed;
+  top: 30px;
+  right: 12px;
+  z-index: 60;
+  padding: 6px 12px;
+  border: 2px solid #ffb6c1;
+  border-radius: 15px;
+  background: #ffffff;
+  font-family: 'Rubik', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  -webkit-text-stroke: 0.6px #ffb6c1;
+  text-shadow: 0 0 2px #ffb6c1;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #ffb6c1;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.pc-stats-trigger:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #ffb6c1;
+}
+
+/* Скрываем мобильную кнопку на ПК НАГЛУХО */
+.mobile-stats-trigger {
+  display: none !important;
+}
+
 .pet-gif {
   position: absolute;
   top: -20px;
@@ -355,8 +370,309 @@ input[type=range] {
   opacity: 0;
   transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-
 .pet-gif.show {
   opacity: 1;
   transform: translateX(-50%) scale(1);
+}
+
+/* ================= СТАТИСТИКА ================= */
+.stats-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.stats-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.stats-panel {
+  position: fixed;
+  background: rgba(255, 245, 249, 0.98);
+  border: 2px solid #ffb6c1;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  border-radius: 22px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+@media (min-width: 769px) {
+  .stats-panel {
+    top: 70px;
+    right: 12px;
+    width: 290px;
+    max-height: calc(100vh - 90px);
+    transform: translateY(-25px) scale(0.97);
+    opacity: 0;
+  }
+  .stats-overlay.open .stats-panel {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  .stats-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow-y: auto;
+    padding-right: 2px;
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .pc-stats-trigger {
+    display: none !important;
+  }
+  .mobile-stats-trigger {
+    display: flex !important;
+  }
+  .stats-panel {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-height: 88vh;
+    border-radius: 24px 24px 0 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+    padding: 14px 12px 12px;
+    transform: translateY(100%);
+    opacity: 1;
+  }
+  .stats-overlay.open .stats-panel {
+    transform: translateY(0);
+  }
+  .stats-list {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 6px;
+    overflow-y: auto;
+    padding: 4px 2px 10px;
+    margin-bottom: 10px;
+    flex: 1;
+  }
+}
+
+.stats-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ff4d6d;
+  margin-bottom: 10px;
+  padding: 0 4px;
+}
+.stats-close {
+  border: none;
+  background: #ffe0ea;
+  color: #ff4d6d;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.stat-bubble {
+  background: #ffffff;
+  border: 2px solid #ffb6c1;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a2b33;
+  box-shadow: 0 2px 6px rgba(255, 182, 193, 0.25);
+  opacity: 0;
+  transform: translateY(10px) scale(0.95);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.stat-bubble.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.stat-bubble b {
+  color: #ff4d6d;
+  margin-left: auto;
+  padding-left: 8px;
+}
+.stat-summary {
+  background: #fff0f5;
+}
+
+.stats-bottom-bar {
+  display: flex;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 2px dashed #ffd1dc;
+}
+.stats-bar-btn {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #ffb6c1;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #ff4d6d;
+  font-family: 'Rubik', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 3px 0 #ffb6c1;
+  transition: transform 0.1s ease;
+}
+.stats-bar-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #ffb6c1;
+}
+.like-btn.liked {
+  background: #ffe0ea;
+  animation: likePop 0.3s ease;
+}
+.like-btn.disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+@keyframes likePop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* КОММЕНТАРИИ */
+.comments-drawer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 78%;
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  border-top: 2px solid #ffb6c1;
+  box-shadow: 0 -6px 25px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  transform: translateY(105%);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 5;
+}
+.comments-drawer.open {
+  transform: translateY(0);
+}
+.comments-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  font-weight: 700;
+  color: #ff4d6d;
+  border-bottom: 1px solid #ffe0ea;
+}
+.comments-close {
+  border: none;
+  background: #ffe0ea;
+  color: #ff4d6d;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: 700;
+}
+.comments-nick-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: 12px;
+  color: #7a5c66;
+  background: #fff5f8;
+  border-bottom: 1px solid #ffe0ea;
+}
+.comments-nick-row b {
+  color: #ff4d6d;
+}
+.comments-nick-row button {
+  margin-left: auto;
+  border: 1px solid #ffb6c1;
+  background: #fff;
+  color: #ff4d6d;
+  border-radius: 10px;
+  padding: 3px 8px;
+  font-size: 11px;
+  cursor: pointer;
+  font-family: 'Rubik', sans-serif;
+}
+.comments-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.comments-empty {
+  color: #999;
+  font-size: 13px;
+  text-align: center;
+  margin-top: 30px;
+}
+.comment-item {
+  background: #fff5f8;
+  border: 1px solid #ffd1dc;
+  border-radius: 14px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #3a2b2f;
+  word-break: break-word;
+}
+.comment-nick {
+  font-weight: 700;
+  color: #ff4d6d;
+  margin-right: 4px;
+}
+.comment-time {
+  display: block;
+  font-size: 10px;
+  color: #b38b98;
+  margin-top: 3px;
+}
+.comments-input-row {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid #ffe0ea;
+  background: #fff;
+}
+.comments-input-row input {
+  flex: 1;
+  border: 2px solid #ffb6c1;
+  border-radius: 14px;
+  padding: 8px 12px;
+  font-family: 'Rubik', sans-serif;
+  font-size: 13px;
+  outline: none;
+}
+.comments-input-row button {
+  border: none;
+  background: #ff4d6d;
+  color: #fff;
+  width: 40px;
+  border-radius: 14px;
+  font-size: 16px;
+  cursor: pointer;
 }

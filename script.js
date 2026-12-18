@@ -37,7 +37,7 @@ function trackAction(actionName) {
   }
 }
 
-// --- АТМОСФЕРА: ЛЕПЕСТКИ САКУРЫ ---
+// --- АТМОСФЕРА ---
 const sakuraContainer = document.getElementById('sakuraContainer');
 for (let i = 0; i < 15; i++) {
   const petal = document.createElement('div');
@@ -413,6 +413,8 @@ function toggleCollar() {
 // ================= СТАТИСТИКА И КОММЕНТАРИИ =================
 
 const statsOverlay = document.getElementById('statsOverlay');
+const statsList = document.getElementById('statsList');
+const statsBottomBar = document.querySelector('.stats-bottom-bar');
 const statBubbles = document.querySelectorAll('.stat-bubble');
 const commentsDrawer = document.getElementById('commentsDrawer');
 const commentsList = document.getElementById('commentsList');
@@ -422,7 +424,6 @@ const likeBtn = document.getElementById('likeBtn');
 let statsOpen = false;
 let bubbleTimeouts = [];
 
-// --- Уникальный ID устройства и ник ---
 function getDeviceId() {
   let id = localStorage.getItem('cute_char_device_id');
   if (!id) {
@@ -450,7 +451,7 @@ function updateNickDisplay() {
 function askNick() {
   const current = getNick();
   const nick = prompt('Введите ваш ник для комментариев (обязательно):', current || '');
-  if (nick === null) return false; // отмена
+  if (nick === null) return false;
   const trimmed = nick.trim().slice(0, 24);
   if (!trimmed) {
     alert('Ник не может быть пустым!');
@@ -464,7 +465,6 @@ function changeNick() {
   askNick();
 }
 
-// --- Открытие/закрытие ---
 function openStats() {
   statsOpen = true;
   statsOverlay.classList.add('open');
@@ -535,7 +535,6 @@ function renderStats(data) {
   document.getElementById('statCollar').textContent = actions.toggleCollar || 0;
 }
 
-// --- ЛАЙКИ (1 чел = 1 лайк) ---
 let hasLiked = false;
 
 function updateLikeState(alreadyLiked) {
@@ -555,7 +554,6 @@ function updateLikeState(alreadyLiked) {
 function likeApp() {
   if (!db || hasLiked) return;
 
-  // Проверяем в базе: не ставил ли уже этот deviceId
   const likeRef = db.ref('stats/likes_list/' + deviceId);
   likeRef.once('value').then(snap => {
     if (snap.val()) {
@@ -574,7 +572,6 @@ function likeApp() {
   });
 }
 
-// --- КОММЕНТАРИИ ---
 let commentsListenerAttached = false;
 
 function toggleComments(forceState) {
@@ -583,15 +580,21 @@ function toggleComments(forceState) {
     const nick = getNick();
     if (!nick) {
       const ok = askNick();
-      if (!ok) return; // пользователь отменил ввод ника
+      if (!ok) return;
     }
     updateNickDisplay();
     commentsDrawer.classList.add('open');
+    // На мобилке/ПК скрываем основной список, чтобы комментарии реально открылись "вместо" него
+    if (statsList) statsList.style.visibility = 'hidden';
+    if (statsBottomBar) statsBottomBar.style.visibility = 'hidden';
+
     if (!commentsListenerAttached) {
       attachCommentsListener();
     }
   } else {
     commentsDrawer.classList.remove('open');
+    if (statsList) statsList.style.visibility = 'visible';
+    if (statsBottomBar) statsBottomBar.style.visibility = 'visible';
   }
 }
 

@@ -5,18 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Милый персонаж</title>
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 
 <!-- АТМОСФЕРА: ЛЕПЕСТКИ САКУРЫ -->
 <div class="sakura-container" id="sakuraContainer"></div>
 
-<!-- ПОДПИСЬ ВЕРСИИ И КНОПКА СТАТИСТИКИ (ТОЛЬКО ПК) -->
-<div class="version-badge">v2.2 beta</div>
+<!-- ПОДПИСЬ ВЕРСИИ -->
+<div class="version-badge">v2.4 beta</div>
+
+<!-- КНОПКА СТАТИСТИКИ (ПК) -->
 <button class="pc-stats-trigger" id="statsBtnPc" onclick="openStats()">
   📊 Статистика
 </button>
+
+<!-- ВЫБОР ЦВЕТА (ПК) -->
+<div class="theme-picker-pc" id="themePickerPc">
+  <span class="theme-picker-label">Цвет:</span>
+  <div class="theme-dots">
+    <button class="theme-dot dot-pink active" data-theme="pink" onclick="setTheme('pink')" title="Розовый"></button>
+    <button class="theme-dot dot-purple" data-theme="purple" onclick="setTheme('purple')" title="Фиолетовый"></button>
+    <button class="theme-dot dot-green" data-theme="green" onclick="setTheme('green')" title="Зелёный"></button>
+    <button class="theme-dot dot-blue" data-theme="blue" onclick="setTheme('blue')" title="Голубой"></button>
+    <button class="theme-dot dot-red" data-theme="red" onclick="setTheme('red')" title="Красный"></button>
+  </div>
+  <button class="dark-mode-btn" id="darkModeBtnPc" onclick="toggleDarkMode()" title="Тёмная тема">🌙</button>
+</div>
 
 <!-- ЗАСТАВКА -->
 <div class="splash-screen" id="splashScreen">
@@ -211,6 +226,19 @@
     <button class="mobile-stats-trigger" id="statsBtnMobile" onclick="openStats()">
       📊 Статистика
     </button>
+
+    <!-- ВЫБОР ЦВЕТА (ТЕЛЕФОН) -->
+    <div class="theme-picker-mobile" id="themePickerMobile">
+      <span class="theme-picker-label">Цвет:</span>
+      <div class="theme-dots">
+        <button class="theme-dot dot-pink active" data-theme="pink" onclick="setTheme('pink')" title="Розовый"></button>
+        <button class="theme-dot dot-purple" data-theme="purple" onclick="setTheme('purple')" title="Фиолетовый"></button>
+        <button class="theme-dot dot-green" data-theme="green" onclick="setTheme('green')" title="Зелёный"></button>
+        <button class="theme-dot dot-blue" data-theme="blue" onclick="setTheme('blue')" title="Голубой"></button>
+        <button class="theme-dot dot-red" data-theme="red" onclick="setTheme('red')" title="Красный"></button>
+      </div>
+      <button class="dark-mode-btn" id="darkModeBtnMobile" onclick="toggleDarkMode()" title="Тёмная тема">🌙</button>
+    </div>
   </div>
 </div>
 
@@ -272,6 +300,6 @@
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
 
-<script src="script.js?v=9"></script>
+<script src="script.js?v=17"></script>
 </body>
 </html>

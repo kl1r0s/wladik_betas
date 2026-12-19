@@ -37,7 +37,54 @@ function trackAction(actionName) {
   }
 }
 
-// --- АТМОСФЕРА ---
+// ================= ЦВЕТ И ТЁМНАЯ ТЕМА =================
+const THEME_KEY = 'cute_char_theme';
+const DARK_KEY = 'cute_char_dark';
+const THEMES = ['pink', 'purple', 'green', 'blue', 'red'];
+let isDarkMode = false;
+
+function applyTheme(theme) {
+  if (!THEMES.includes(theme)) theme = 'pink';
+  THEMES.forEach(t => document.body.classList.remove('theme-' + t));
+  if (theme !== 'pink') {
+    document.body.classList.add('theme-' + theme);
+  }
+  localStorage.setItem(THEME_KEY, theme);
+  document.querySelectorAll('.theme-dot').forEach(dot => {
+    dot.classList.toggle('active', dot.dataset.theme === theme);
+  });
+}
+
+function setTheme(theme) {
+  applyTheme(theme);
+}
+
+function updateDarkButtons() {
+  document.querySelectorAll('.dark-mode-btn').forEach(btn => {
+    btn.textContent = isDarkMode ? '☀️' : '🌙';
+    btn.title = isDarkMode ? 'Светлая тема' : 'Тёмная тема';
+  });
+}
+
+function applyDarkMode(dark) {
+  isDarkMode = !!dark;
+  document.body.classList.toggle('dark', isDarkMode);
+  localStorage.setItem(DARK_KEY, isDarkMode ? '1' : '0');
+  updateDarkButtons();
+}
+
+function toggleDarkMode() {
+  applyDarkMode(!isDarkMode);
+}
+
+function initAppearance() {
+  const savedTheme = localStorage.getItem(THEME_KEY) || 'pink';
+  applyTheme(savedTheme);
+  const savedDark = localStorage.getItem(DARK_KEY) === '1';
+  applyDarkMode(savedDark);
+}
+
+// --- АТМОСФЕРА: ЛЕПЕСТКИ САКУРЫ ---
 const sakuraContainer = document.getElementById('sakuraContainer');
 for (let i = 0; i < 15; i++) {
   const petal = document.createElement('div');
@@ -521,7 +568,8 @@ function renderStats(data) {
   const actions = data.actions || {};
 
   document.getElementById('statLikes').textContent = likes;
-  document.getElementById('likeBtnCount').textContent = likes;
+  const lbc = document.getElementById('likeBtnCount');
+  if (lbc) lbc.textContent = likes;
   document.getElementById('statVisits').textContent = visits;
   document.getElementById('statTotal').textContent = total;
 
@@ -584,7 +632,6 @@ function toggleComments(forceState) {
     }
     updateNickDisplay();
     commentsDrawer.classList.add('open');
-    // На мобилке/ПК скрываем основной список, чтобы комментарии реально открылись "вместо" него
     if (statsList) statsList.style.visibility = 'hidden';
     if (statsBottomBar) statsBottomBar.style.visibility = 'hidden';
 
@@ -670,3 +717,4 @@ updateFace();
 updateSkin();
 updateNickDisplay();
 updateLikeState(false);
+initAppearance();
